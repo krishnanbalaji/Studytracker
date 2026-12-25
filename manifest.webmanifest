@@ -1,0 +1,18 @@
+{
+  "name": "CBSE Class XII Study Tracker",
+  "short_name": "XII Tracker",
+  "description": "Offline chapter rating tracker for CBSE Class XII",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#243b53",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

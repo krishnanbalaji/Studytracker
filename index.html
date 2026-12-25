@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#243b53">
+  <meta name="description" content="Offline CBSE Class XII chapter rating tracker">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Class XII Study Tracker</title>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <p class="eyebrow">CBSE • CLASS XII</p>
+        <h1>My Study Tracker</h1>
+        <p class="sub">Track chapter confidence across your four subjects.</p>
+      </div>
+      <button id="installBtn" class="secondary hidden">Install app</button>
+    </header>
+
+    <section class="summary">
+      <div class="stat"><strong id="ratedCount">0/0</strong><span>Chapters rated</span></div>
+      <div class="stat"><strong id="coverage">0%</strong><span>Rating coverage</span></div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Overall progress</span><span id="progressText">0%</span></div>
+        <div class="track"><div id="overallBar" class="bar"></div></div>
+      </div>
+    </section>
+
+    <nav id="subjectTabs" class="tabs" aria-label="Subjects"></nav>
+
+    <section class="subject-head">
+      <div>
+        <h2 id="subjectTitle">Psychology</h2>
+        <p id="subjectMeta" class="sub"></p>
+      </div>
+      <select id="filter" aria-label="Filter chapters">
+        <option value="all">All chapters</option>
+        <option value="rated">Rated</option>
+        <option value="pending">Not rated</option>
+      </select>
+    </section>
+
+    <p class="hint">Tap a star to set your rating. Tap the selected rating again to clear it. Changes save automatically on this device.</p>
+    <section id="chapterList" class="chapters"></section>
+
+    <section class="guide">
+      <h3>Rating guide</h3>
+      <ul>
+        <li><b>1 ★</b> — Just started; need to learn from scratch</li>
+        <li><b>2 ★</b> — Basic understanding</li>
+        <li><b>3 ★</b> — Understood; needs revision</li>
+        <li><b>4 ★</b> — Well prepared; minor gaps</li>
+        <li><b>5 ★</b> — Confident and exam-ready</li>
+      </ul>
+    </section>
+
+    <section class="backup">
+      <h3>Backup & reset</h3>
+      <p class="sub">Ratings are stored in this browser on this device. Export a backup before clearing browser data or changing devices.</p>
+      <div class="actions">
+        <button id="exportBtn" class="secondary">Export backup</button>
+        <label class="file-label secondary">Import backup<input id="importFile" type="file" accept="application/json,.json"></label>
+        <button id="resetBtn" class="danger">Reset all ratings</button>
+      </div>
+      <p id="saveStatus" class="status" role="status">Saved on this device</p>
+    </section>
+
+    <footer>Works offline after the first successful load. Ratings stay in this browser unless you clear its site data.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
