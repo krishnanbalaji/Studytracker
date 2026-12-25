@@ -65,8 +65,15 @@ function saveRatings() {
 }
 function key(subject, chapter) { return `${subject}::${chapter}`; }
 function countRated() {
-  return Object.entries(subjects).reduce((sum, [s, chapters]) =>
-    sum + chapters.filter(c => Number.isInteger(ratings[key(s,c)]) && ratings[key(s,c)] >= 1 && ratings[key(s,c)] <= 5).length, 0), 0);
+  return Object.entries(subjects).reduce(
+    (sum, [s, chapters]) =>
+      sum + chapters.filter(c =>
+        Number.isInteger(ratings[key(s, c)]) &&
+        ratings[key(s, c)] >= 1 &&
+        ratings[key(s, c)] <= 5
+      ).length,
+    0
+  );
 }
 function renderSummary() {
   const total = Object.values(subjects).reduce((n, arr) => n + arr.length, 0);
